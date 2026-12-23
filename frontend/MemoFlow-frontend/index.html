@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>MemoFlow — organize suas ideias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="MemoFlow início"><span class="brand-icon">m</span><span>Memo<span>Flow</span></span></a>
+    <button class="create-btn" id="createBtn"><span>＋</span> Criar anotação</button>
+    <nav class="nav-main" aria-label="Navegação principal">
+      <button class="nav-item active" data-view="notes"><span class="nav-icon">▤</span><span>Minhas notas</span><span class="nav-count" id="countNotes">0</span></button>
+      <button class="nav-item" data-view="reminders"><span class="nav-icon">◷</span><span>Lembretes</span></button>
+      <button class="nav-item" data-view="labels"><span class="nav-icon">◇</span><span>Etiquetas</span></button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" data-view="archive"><span class="nav-icon">▣</span><span>Arquivo</span><span class="nav-count" id="countArchive">0</span></button>
+      <button class="nav-item" data-view="trash"><span class="nav-icon">♲</span><span>Lixeira</span><span class="nav-count" id="countTrash">0</span></button>
+    </nav>
+    <div class="sidebar-labels">
+      <div class="side-heading">SUAS ETIQUETAS <button id="addLabelBtn" title="Criar etiqueta">＋</button></div>
+      <div id="labelNav"></div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><span>✦</span><strong>Ideias em movimento</strong><p>Um lugar para guardar o que importa e tirar planos do papel.</p></div>
+      <div class="profile"><div class="avatar">M</div><div><strong>Meu espaço</strong><small>Workspace pessoal</small></div><button title="Opções">···</button></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="crumbTitle">Minhas notas</strong></div>
+      <div class="top-actions">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Pesquisar notas..."><kbd>⌘ K</kbd><button id="clearSearch" title="Limpar busca">×</button></label>
+        <button class="top-icon" id="themeBtn" title="Alternar tema">◐</button>
+        <div class="avatar top-avatar">M</div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="page-heading">
+        <div><div class="eyebrow" id="dateLabel">SEU ESPAÇO PESSOAL</div><h1 id="pageTitle">Suas ideias, em fluxo<span class="title-spark">✦</span></h1><p id="pageSubtitle">Tudo o que você precisa lembrar, em um só lugar.</p></div>
+        <div class="view-toggle"><button class="selected" data-layout="grid" title="Grade">▦</button><button data-layout="list" title="Lista">☷</button></div>
+      </div>
+
+      <section class="quick-create" id="quickCreate">
+        <button class="quick-placeholder" id="quickOpen"><span class="quick-plus">＋</span><span>Crie uma anotação...</span><span class="quick-tools"><i>☑</i><i>✎</i><i>◷</i></span></button>
+      </section>
+
+      <div class="section-toolbar">
+        <div><h2 id="sectionTitle">Anotações</h2><span id="resultCount">0 notas</span></div>
+        <div class="toolbar-right"><select id="sortSelect" aria-label="Ordenar notas"><option value="updated">Última edição</option><option value="created">Mais antigas</option><option value="title">Título A–Z</option></select></div>
+      </div>
+      <div class="pinned-heading" id="pinnedHeading"><span>📌</span> FIXADAS</div>
+      <div class="notes-grid" id="pinnedGrid"></div>
+      <div class="pinned-heading all-heading" id="othersHeading"><span>▦</span> OUTRAS ANOTAÇÕES</div>
+      <div class="notes-grid" id="notesGrid"></div>
+      <div class="empty-state" id="emptyState"><div class="empty-art">✎</div><h3>Seu espaço está pronto</h3><p>Crie uma anotação para começar a organizar suas ideias.</p><button class="primary-btn" id="emptyCreate">Criar primeira anotação <span>→</span></button></div>
+    </section>
+    <footer><span class="footer-brand">MemoFlow</span><span>Feito para suas ideias fluírem <b>✦</b></span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="editorBackdrop">
+  <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="editor-top"><span class="editor-kicker" id="editorKicker">NOVA ANOTAÇÃO</span><button class="close-btn" id="closeEditor" aria-label="Fechar">×</button></div>
+    <input id="editorTitle" class="editor-title" placeholder="Título" maxlength="120">
+    <div id="textEditorWrap"><textarea id="editorBody" placeholder="Escreva sua anotação..." rows="6"></textarea></div>
+    <div id="checklistEditor" class="checklist-editor" hidden></div>
+    <button class="add-check-row" id="addChecklistRow" hidden>＋ Adicionar item</button>
+    <div class="editor-labels" id="editorLabels"></div>
+    <div class="editor-tools">
+      <div class="tool-group">
+        <button class="tool-btn" id="typeToggle" title="Alternar texto/lista">☑ <span>Lista</span></button>
+        <button class="tool-btn" id="colorToggle" title="Cor da nota">◉ <span>Cor</span></button>
+        <button class="tool-btn" id="reminderToggle" title="Adicionar lembrete">◷ <span>Lembrete</span></button>
+        <button class="tool-btn" id="labelToggle" title="Adicionar etiqueta">◇ <span>Etiqueta</span></button>
+      </div>
+      <button class="save-btn" id="saveNote">Concluído <span>✓</span></button>
+    </div>
+    <div class="popover color-popover" id="colorPopover">
+      <button data-color="default" class="swatch swatch-default" title="Padrão"></button><button data-color="rose" class="swatch rose" title="Rosa"></button><button data-color="peach" class="swatch peach" title="Pêssego"></button><button data-color="yellow" class="swatch yellow" title="Amarelo"></button><button data-color="mint" class="swatch mint" title="Verde"></button><button data-color="blue" class="swatch blue" title="Azul"></button><button data-color="lavender" class="swatch lavender" title="Lavanda"></button>
+    </div>
+    <div class="popover reminder-popover" id="reminderPopover"><label>Data e horário<input type="datetime-local" id="reminderInput"></label><button class="mini-primary" id="applyReminder">Adicionar lembrete</button><button class="text-action" id="removeReminder">Remover lembrete</button></div>
+    <div class="popover labels-popover" id="labelsPopover"><div id="labelChoices"></div><button class="text-action" id="manageLabels">Gerenciar etiquetas</button></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+plugins {
+    id 'java'
+    id 'io.micronaut.application' version '4.4.4'
+}
+group = 'com.memoflow'
+version = '0.1.0'
+repositories { mavenCentral() }
+dependencies {
+    annotationProcessor 'io.micronaut:micronaut-http-validation'
+    annotationProcessor 'io.micronaut.serde:micronaut-serde-processor'
+    implementation 'io.micronaut:micronaut-http-server-netty'
+    implementation 'io.micronaut.serde:micronaut-serde-jackson'
+    implementation 'jakarta.annotation:jakarta.annotation-api'
+    runtimeOnly 'ch.qos.logback:logback-classic'
+}
+application { mainClass = 'com.memoflow.auth.Application' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+micronaut { runtime 'netty'; testRuntime 'junit5'; processing { incremental true; annotations 'com.memoflow.auth.*' } }

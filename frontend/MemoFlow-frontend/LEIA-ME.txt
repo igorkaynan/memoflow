@@ -1,0 +1,23 @@
+MEMOFLOW — FRONTEND APRIMORADO
+
+Como abrir no Windows:
+1. Extraia esta pasta dentro de C:\Projetos\memoflow\frontend (ou substitua a pasta antiga MemoFlow-frontend).
+2. Abra a pasta e dê dois cliques em index.html.
+3. Não precisa instalar Node, Angular ou iniciar Docker para testar esta interface.
+
+Funcionalidades:
+- Criar e editar anotações de texto.
+- Criar listas com itens marcáveis.
+- Fixar, arquivar, restaurar e mover notas para a lixeira.
+- Excluir notas permanentemente.
+- Definir cores, etiquetas e lembretes.
+- Pesquisar por título, texto, itens e etiquetas.
+- Alternar entre grade e lista.
+- Tema escuro.
+- Persistência local via localStorage: suas notas continuam no mesmo navegador após fechar e abrir a página.
+
+Limitações importantes:
+- É um frontend estático em HTML, CSS e JavaScript, ainda não Angular.
+- Os lembretes são guardados na nota, mas esta versão não envia notificações do sistema.
+- Os dados ficam no navegador (localStorage), não no PostgreSQL.
+- Ainda não há integração com os microsserviços Micronaut/Spring Boot.
