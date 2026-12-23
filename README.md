@@ -1,5 +1,7 @@
 # 📝 MemoFlow
 
+<img width="1366" height="768" alt="screencapture-file-C-Projetos-memoflow-frontend-MemoFlow-frontend-index-html-2026-12-23-00_49_30" src="https://github.com/user-attachments/assets/cc324e54-92c4-4956-8d18-5ad6a029578f" />
+
 ### Organize suas ideias. Simplifique seu fluxo.
 
 O *MemoFlow* é uma aplicação de organização e produtividade desenvolvida para facilitar a criação, edição e gerenciamento de anotações, tarefas e lembretes.
